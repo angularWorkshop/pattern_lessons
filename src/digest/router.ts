@@ -16,5 +16,8 @@ export interface DigestRouter {
 
 // TODO: send each input to the first route that matches it, everything else to legacy.
 export function createDigestRouter(routes: DigestRoute[], legacy: Format): DigestRouter {
-  throw new Error(`Not implemented: createDigestRouter (${routes.length}, ${typeof legacy})`);
+  const notImplemented = (): never => {
+    throw new Error(`Not implemented: createDigestRouter (${routes.length}, ${typeof legacy})`);
+  };
+  return { format: notImplemented, routeFor: notImplemented };
 }
