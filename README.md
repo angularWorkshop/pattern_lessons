@@ -1,26 +1,15 @@
-# Собрать composite для вложенного navigation menu.
+# The Composite pattern: a nested navigation menu
 
-Answer branch for the EduTec Design Patterns course.
+The platform sidebar is a tree: links inside groups, groups inside groups. Write a link and a group that share one `MenuItem` interface, so the sidebar and the groups themselves never check what kind of item they hold. A group counts the links inside it, finds the path of labels to the active page, and renders itself open only when the active page is inside.
 
-## Why this exercise exists
+## Files
 
-Topic: Composite: дерево элементов с единым API
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `leaf node`
-- `composite node`
-- `recursive operation`
-- Add a note that mentions `pattern` and `composite`.
+- `src/menu-link.ts` — `createLink`: write it
+- `src/menu-group.ts` — `createGroup`: write it
+- `src/menu.ts` — the `MenuItem` interface and `indent`, ready (do not change)
+- `src/sidebar.ts` — the sidebar that renders a list of `MenuItem`, ready (do not change)
+- `tests/unit/menu.test.ts`, `tests/unit/sidebar.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
