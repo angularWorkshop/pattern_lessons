@@ -1,26 +1,15 @@
-# Спрятать детали analytics и error tracking за facade одного feature-модуля.
+# The Facade pattern: hide analytics and error tracking from the quiz
 
-Starter branch for the EduTec Design Patterns course.
+The quiz module calls two third-party services by itself: an analytics client and an error tracker. Every call repeats their rules (snake_case event names, `platform: 'web'`, tags, breadcrumbs), and a test of the quiz has to fake both vendors. Write a `QuizTelemetry` facade with three methods over both services, and rewrite the quiz so it reports only through that facade. A broken vendor must never break the quiz.
 
-## Why this exercise exists
+## Files
 
-Topic: Facade: простой вход к сложной подсистеме
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `public facade API`
-- `hidden subsystem`
-- `orchestration method`
-- Add a note that mentions `pattern` and `facade`.
+- `src/quiz-telemetry.ts` — `createQuizTelemetry`: write it
+- `src/quiz.ts` — `createQuizFlow`: write it; the old `startQuiz` and `submitQuiz` go away
+- `src/quiz-types.ts` — quiz types, the `QuizTelemetry` and `QuizFlow` interfaces, ready (do not change)
+- `src/vendors.ts` — the analytics and error tracker clients, ready (do not change)
+- `tests/unit/quiz-telemetry.test.ts`, `tests/unit/quiz.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
