@@ -1,26 +1,15 @@
-# Собрать маленький composition root, где создаются реальные зависимости приложения.
+# Build a composition root where the app's real dependencies are created
 
-Starter branch for the EduTec Design Patterns course.
+The catalog and enrollment services already receive their dependencies, but nobody creates them yet. Write `createApp(config)`: the one place that creates the real HTTP client, clock and logger (or takes replacements from `config.adapters`) and connects them to the services. Also write `readConfig(env)`, which builds the config from environment variables.
 
-## Why this exercise exists
+## Files
 
-Topic: Dependency Inversion: зависеть от роли, а не от детали
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `headless logic`
-- `render boundary`
-- `two UI variants`
-- Add a note that mentions `pattern` and `composition`.
+- `src/app.ts` — `createApp`: write it
+- `src/config.ts` — `readConfig`: write it (the `AppConfig` type is ready)
+- `src/infrastructure.ts` — roles and real adapters, ready (do not change)
+- `src/services/catalog.ts`, `src/services/enrollment.ts` — the services, ready (do not change)
+- `tests/unit/app.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
