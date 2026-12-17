@@ -1,26 +1,15 @@
-# Разделить CoursePage на container и CourseListView.
+# Split the course page into a container and a list
 
-Answer branch for the EduTec Design Patterns course.
+The old `CoursePage` loads courses and progress from the repository, filters and formats them in one method, so it can be checked only with a repository. Split it: a presentational function `courseListView` builds the list view model from plain props, and a container `loadCoursePage` gets the data from the repository and turns it into props. Together they must show the same page as the old class.
 
-## Why this exercise exists
+## Files
 
-Topic: Container / Presentational и Smart / Dumb components
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `container component`
-- `presentational component`
-- `testable props`
-- Add a note that mentions `pattern` and `container`.
+- `src/course-list-view.ts` — `courseListView`: write it
+- `src/course-page-container.ts` — `loadCoursePage` and `openCoursePage`: write them (`CoursePageDeps` is ready)
+- `src/courses.ts` — types, `CourseRepository`, `CourseListProps`, `CourseListViewModel`, ready (do not change)
+- `src/legacy-course-page.ts` — the old `CoursePage`, ready (do not change)
+- `tests/unit/course-list-view.test.ts`, `tests/unit/course-page-container.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
