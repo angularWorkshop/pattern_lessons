@@ -1,26 +1,15 @@
-# Вынести CourseRepository port и REST adapter.
+# Ports and adapters: a course repository port and a REST adapter
 
-Answer branch for the EduTec Design Patterns course.
+The course catalog page loads courses with `fetch` and parses the server DTO right inside the page code. Move HTTP and the DTO out of it: the catalog should depend only on the `CourseRepository` port, and a REST adapter should implement that port over a `fetch`-like function, turning HTTP statuses and network failures into `CourseRepositoryError`.
 
-## Why this exercise exists
+## Files
 
-Topic: Ports & Adapters: отделить приложение от внешнего мира
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `target interface`
-- `wrapped dependency`
-- `mapped data shape`
-- Add a note that mentions `pattern` and `adapter`.
+- `src/rest-course-repository.ts` — `createRestCourseRepository`: the REST adapter
+- `src/catalog.ts` — `loadCatalog` and `openCourse` on top of the port
+- `src/course-repository.ts` — the port `CourseRepository` and `CourseRepositoryError`, do not change
+- `src/course.ts`, `src/http.ts` — ready-made types, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
