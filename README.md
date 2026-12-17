@@ -1,26 +1,14 @@
-# Разделить Notification abstraction и DeliveryChannel implementation.
+# The Bridge pattern: separate a notification from its delivery channel
 
-Answer branch for the EduTec Design Patterns course.
+The platform sends deadline reminders and certificate notices by email and by push. Today there is a class for every pair, and a new channel would mean a new class for every notification. Split them: channels that deliver any `Message`, and notifications that build a message and hand it to whatever `DeliveryChannel` they get. Students must receive the same texts as before.
 
-## Why this exercise exists
+## Files
 
-Topic: Bridge: разделить абстракцию и реализацию
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `abstraction layer`
-- `implementation interface`
-- `independent variation`
-- Add a note that mentions `pattern` and `bridge`.
+- `src/channels.ts` — `createEmailChannel` and `createPushChannel`: write them
+- `src/notifications.ts` — `createDeadlineReminder` and `createCertificateNotice`: write them; the old classes in the starter code show today's texts
+- `src/delivery.ts` — recipient, message, channel and transport types, ready (do not change)
+- `tests/unit/channels.test.ts`, `tests/unit/notifications.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
