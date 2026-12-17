@@ -1,26 +1,16 @@
-# Разделить checkout-функцию на отдельные ответственности и сохранить прежний результат тестов.
+# Split a checkout function by responsibility without changing its result
 
-Starter branch for the EduTec Design Patterns course.
+`checkout` validates the cart, prices it, saves the order, writes the receipt and emails it, all in one function. Move cart validation, pricing and the receipt into their own modules and leave in `checkout` only the order of steps. The characterization tests of `checkout` must stay green; each new role gets its own tests.
 
-## Why this exercise exists
+## Files
 
-Topic: Single Responsibility и Open/Closed без фанатизма
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `src/cart-validation.ts` — `validateCart`: write it
+- `src/pricing.ts` — `priceCart`: write it
+- `src/receipt.ts` — `formatReceipt`: write it
+- `src/checkout.ts` — `checkout`: leave only the order of steps
+- `src/types.ts` — types, ready (do not change)
+- `tests/unit/checkout.test.ts`, `tests/unit/roles.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
