@@ -1,26 +1,14 @@
-# Построить event log и восстановить state из списка событий.
+# An event log that rebuilds state from a list of events
 
-Starter branch for the EduTec Design Patterns course.
+The progress of a student is not stored as a ready state. The log keeps what happened (an exercise was opened, completed, the course was reset) and computes the state by replaying the events in order. Write `applyEvent`, which applies one event, and `createEventLog`, which appends events, saves them, restores them after a reload and shows the state at any moment of the past.
 
-## Why this exercise exists
+## Files
 
-Topic: CQRS-lite и event log для frontend-фич
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `command side`
-- `query side`
-- `event log`
-- Add a note that mentions `pattern` and `cqrs`.
+- `src/apply-event.ts` — `applyEvent`: write it (`initialProgress` is ready)
+- `src/event-log.ts` — `createEventLog`: write it (the `EventLog` interface is ready)
+- `src/progress-events.ts` — `ProgressEvent`, `ProgressState`, `EventStorage` and an in-memory storage, ready (do not change)
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
