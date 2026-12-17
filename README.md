@@ -1,26 +1,15 @@
-# Разложить feature по слоям и убрать неправильные импорты.
+# Sort a feature into layers and remove the wrong imports
 
-Starter branch for the EduTec Design Patterns course.
+The certificate feature works, but its code ignores layers: a business rule sits in a shared `utils.ts`, the use case reaches into infrastructure for the clock, and the UI talks to the HTTP adapter itself. Move the code into `domain`, `application`, `infrastructure` and `ui` and fix the imports so that dependencies point inward. Behavior must not change.
 
-## Why this exercise exists
+## Files
 
-Topic: Clean Architecture слои без религиозности
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `domain layer`
-- `application use case`
-- `dependency rule`
-- Add a note that mentions `pattern` and `clean`.
+- `src/domain/certificate.ts`, `src/application/*.ts`, `src/ui/certificate-view.ts`, `src/main.ts` — move code and fix imports here
+- `src/utils.ts` — split it between the layers and delete it
+- `src/infrastructure/*.ts` — ready-made adapters, do not change
+- `tests/unit/layers.test.ts` — the dependency rule, read from the imports in `src/**`
+- `tests/unit/certificates.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
