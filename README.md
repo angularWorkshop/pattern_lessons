@@ -1,26 +1,14 @@
-# Написать selectors для прогресса курса и active exercise.
+# Selectors for course progress and the active exercise
 
-Answer branch for the EduTec Design Patterns course.
+The lesson page keeps the normalized course from T37/E01, the completed exercise ids and the active exercise. Write `createSelector`, which remembers its last result, and selectors that derive what the page shows: the active exercise, the course progress, the outline tree with marks and the next exercise. A selector that builds a new object must return the same object while its inputs stay the same.
 
-## Why this exercise exists
+## Files
 
-Topic: Selectors и normalized state
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `normalized state`
-- `derived selector`
-- `progress projection`
-- Add a note that mentions `pattern` and `selector`.
+- `src/create-selector.ts` — `createSelector`: write the body (the signatures are ready)
+- `src/selectors.ts` — `selectActiveExercise`, `selectCourseProgress`, `selectOutline`, `selectNextExercise`: write them
+- `src/app-state.ts`, `src/entities.ts`, `src/entity-table.ts` — the state and the entity types, ready (do not change)
+- `tests/unit/*.test.ts`, `tests/unit/state.ts` — behavior checks and a sample state (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
