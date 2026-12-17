@@ -1,26 +1,14 @@
-# Убрать прямые зависимости между модулями формы через workflow mediator.
+# The Mediator pattern: untangle the fields of an enrollment form
 
-Starter branch for the EduTec Design Patterns course.
+The course enrollment form has a plan picker, a seats field for team plans, a promo code field and a price summary. Today every field reaches into its neighbors, so none of them works alone and the pricing rules are spread across the fields. Make each field talk only to its mediator and move the rules into `createEnrollmentForm`, keeping the form's behavior the same.
 
-## Why this exercise exists
+## Files
 
-Topic: Mediator: координация без паутины зависимостей
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `central mediator`
-- `module coordination`
-- `no direct dependency`
-- Add a note that mentions `pattern` and `mediator`.
+- `src/fields.ts` — `PlanPicker`, `SeatsField`, `PromoField`, `PriceSummary`: rewrite them
+- `src/enrollment-form.ts` — `createEnrollmentForm`, the mediator: rewrite it
+- `src/plans.ts` — plans, prices, promo codes, `FormEvent` and `FormMediator`, ready (do not change)
+- `tests/unit/fields.test.ts`, `tests/unit/enrollment-form.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
