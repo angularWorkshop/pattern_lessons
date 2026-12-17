@@ -1,26 +1,16 @@
-# Добавить новую scoring strategy для проверки курса без изменения старых стратегий.
+# The Strategy pattern: add a scoring strategy without changing the old ones
 
-Starter branch for the EduTec Design Patterns course.
+The course check scores each question by the strategy named in it: `exact` gives points only for exactly the correct options, `partial` gives a share for each correct option. Teachers want a third rule, `penalty`, where wrong options take points away. Write it as a new strategy and register it, without editing the old strategies or the grader.
 
-## Why this exercise exists
+## Files
 
-Topic: Strategy: заменить ветвление набором правил
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `strategy interface`
-- `strategy map`
-- `open extension`
-- Add a note that mentions `pattern` and `strategy`.
+- `src/strategies/penalty.ts` — `penalty`: write it
+- `src/scoring.ts` — `scoringStrategies`: register the new strategy
+- `src/strategies/exact.ts`, `src/strategies/partial.ts` — the old strategies, ready (do not change)
+- `src/grader.ts` — `gradeExam`, ready (do not change)
+- `src/exam.ts` — question, answer, strategy and result types, ready (do not change)
+- `tests/unit/penalty.test.ts`, `tests/unit/scoring.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
