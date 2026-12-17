@@ -1,26 +1,15 @@
-# Реализовать простой circuit breaker для analytics service.
+# A simple circuit breaker for the analytics service
 
-Starter branch for the EduTec Design Patterns course.
+The analytics service sometimes goes down for minutes, and every page keeps sending events into it, waiting for errors. Write a `CircuitBreaker` that stops calling a service after several failures in a row, waits, and then lets one trial call through, and an analytics client that sends events through it and never breaks the page.
 
-## Why this exercise exists
+## Files
 
-Topic: Timeout, cancellation и Circuit Breaker
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `timeout boundary`
-- `cancellation path`
-- `circuit state`
-- Add a note that mentions `pattern` and `resilience`.
+- `src/circuit-breaker.ts` — `CircuitBreaker`: write it (`CircuitState` and `BreakerOptions` are ready)
+- `src/analytics.ts` — `ANALYTICS_BREAKER` and `createAnalytics`: write them (the types are ready)
+- `src/errors.ts` — `HttpError` and `CircuitOpenError`, ready (do not change)
+- `src/transport.ts` — `AnalyticsEvent` and `SendEvent`, ready (do not change)
+- `tests/unit/circuit-breaker.test.ts`, `tests/unit/analytics.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
