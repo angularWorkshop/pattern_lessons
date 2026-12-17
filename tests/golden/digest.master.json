@@ -1,0 +1,197 @@
+[
+  {
+    "name": "en, no courses, free plan",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "en",
+      "plan": "free",
+      "streakDays": 0,
+      "courses": []
+    },
+    "output": "Hi, Anna!\nNo courses yet.\nGo Pro to unlock every course."
+  },
+  {
+    "name": "ru, no courses",
+    "input": {
+      "learnerName": "Олег",
+      "locale": "ru",
+      "plan": "pro",
+      "streakDays": 0,
+      "courses": []
+    },
+    "output": "Привет, Олег!\nКурсов пока нет."
+  },
+  {
+    "name": "en, rounding and a finished course",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "en",
+      "plan": "pro",
+      "streakDays": 0,
+      "courses": [
+        {
+          "title": "Patterns",
+          "done": 2,
+          "total": 3,
+          "lastActivity": "2026-12-15T18:30:00.000Z"
+        },
+        {
+          "title": "TypeScript",
+          "done": 10,
+          "total": 10,
+          "lastActivity": "2026-12-15T18:30:00.000Z"
+        },
+        {
+          "title": "Vue",
+          "done": 1,
+          "total": 6,
+          "lastActivity": "2026-12-15T18:30:00.000Z"
+        }
+      ]
+    },
+    "output": "Hi, Anna!\n• Patterns: 67% (2026-12-15)\n• TypeScript: ✓ completed (2026-12-15)\n• Vue: 17% (2026-12-15)"
+  },
+  {
+    "name": "ru, course without exercises and not started",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "ru",
+      "plan": "pro",
+      "streakDays": 0,
+      "courses": [
+        {
+          "title": "Алгоритмы",
+          "done": 0,
+          "total": 0,
+          "lastActivity": "2026-12-15T18:30:00.000Z"
+        },
+        {
+          "title": "Паттерны",
+          "done": 0,
+          "total": 12,
+          "lastActivity": null
+        }
+      ]
+    },
+    "output": "Привет, Anna!\n• Алгоритмы: — (2026-12-15)\n• Паттерны: 0% (не начат)"
+  },
+  {
+    "name": "en, not started",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "en",
+      "plan": "pro",
+      "streakDays": 0,
+      "courses": [
+        {
+          "title": "Angular",
+          "done": 0,
+          "total": 8,
+          "lastActivity": null
+        }
+      ]
+    },
+    "output": "Hi, Anna!\n• Angular: 0% (not started)"
+  },
+  {
+    "name": "titles of 30 and 31 characters",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "en",
+      "plan": "pro",
+      "streakDays": 0,
+      "courses": [
+        {
+          "title": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "done": 1,
+          "total": 2,
+          "lastActivity": "2026-12-15T18:30:00.000Z"
+        },
+        {
+          "title": "Design Patterns in TypeScript 5",
+          "done": 1,
+          "total": 2,
+          "lastActivity": "2026-12-15T18:30:00.000Z"
+        }
+      ]
+    },
+    "output": "Hi, Anna!\n• AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA: 50% (2026-12-15)\n• Design Patterns in TypeScript…: 50% (2026-12-15)"
+  },
+  {
+    "name": "en, one day streak",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "en",
+      "plan": "pro",
+      "streakDays": 1,
+      "courses": []
+    },
+    "output": "Hi, Anna!\nNo courses yet.\nStreak: 1 day"
+  },
+  {
+    "name": "en, many days streak",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "en",
+      "plan": "free",
+      "streakDays": 12,
+      "courses": []
+    },
+    "output": "Hi, Anna!\nNo courses yet.\nStreak: 12 days\nGo Pro to unlock every course."
+  },
+  {
+    "name": "ru, 21 days",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "ru",
+      "plan": "pro",
+      "streakDays": 21,
+      "courses": []
+    },
+    "output": "Привет, Anna!\nКурсов пока нет.\nСерия: 21 день"
+  },
+  {
+    "name": "ru, 11 days",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "ru",
+      "plan": "pro",
+      "streakDays": 11,
+      "courses": []
+    },
+    "output": "Привет, Anna!\nКурсов пока нет.\nСерия: 11 дней"
+  },
+  {
+    "name": "ru, 3 days",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "ru",
+      "plan": "pro",
+      "streakDays": 3,
+      "courses": []
+    },
+    "output": "Привет, Anna!\nКурсов пока нет.\nСерия: 3 дня"
+  },
+  {
+    "name": "ru, 13 days, free",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "ru",
+      "plan": "free",
+      "streakDays": 13,
+      "courses": []
+    },
+    "output": "Привет, Anna!\nКурсов пока нет.\nСерия: 13 дней\nОформите Pro, чтобы открыть все курсы."
+  },
+  {
+    "name": "ru, 5 days",
+    "input": {
+      "learnerName": "Anna",
+      "locale": "ru",
+      "plan": "pro",
+      "streakDays": 5,
+      "courses": []
+    },
+    "output": "Привет, Anna!\nКурсов пока нет.\nСерия: 5 дней"
+  }
+]
