@@ -1,26 +1,16 @@
-# Собрать state layer dashboard: reducer, actions, selectors и view models.
+# Learning dashboard state: reducer, actions, selectors and view models
 
-Answer branch for the EduTec Design Patterns course.
+The learning dashboard shows a student's courses with progress, filter tabs and a summary line. The state types and a tiny store are ready. Write the state layer around them: action creators, a pure reducer over normalized state, memoized selectors and a view model that turns state into ready-to-render data.
 
-## Why this exercise exists
+## Files
 
-Topic: Проект: Learning Dashboard Flow
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `action contract`
-- `pure reducer`
-- `table-driven cases`
-- Add a note that mentions `pattern` and `reducer`.
+- `src/actions.ts` — action creators
+- `src/reducer.ts` — `initialState` and `dashboardReducer`
+- `src/selectors.ts` — `selectCourse`, `selectVisibleCourses`, `selectTotals`
+- `src/view-model.ts` — `toCourseCard` and `toDashboardView`
+- `src/types.ts`, `src/store.ts` — ready-made types and store, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
