@@ -1,26 +1,15 @@
-# Собрать use-case через composition root и заменить adapter в тестах.
+# Composition root: assemble the enrollment use case and swap adapters in tests
 
-Answer branch for the EduTec Design Patterns course.
+Enrolling a student in a course needs three ports: courses, enrollments and a clock. Real adapters (REST, browser storage, system clock) are ready. Write the use case that depends only on the ports, an in-memory enrollment store for tests, and a composition root: the one place that creates the real adapters and lets tests replace any of them.
 
-## Why this exercise exists
+## Files
 
-Topic: Ports & Adapters: отделить приложение от внешнего мира
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `target interface`
-- `wrapped dependency`
-- `mapped data shape`
-- Add a note that mentions `pattern` and `adapter`.
+- `src/enroll.ts` — `createEnrollInCourse`: the use case on top of the ports
+- `src/testing/in-memory-enrollment-store.ts` — `createInMemoryEnrollmentStore`: an in-memory adapter for tests
+- `src/composition-root.ts` — `createApp`: creates the adapters and the use case
+- `src/ports.ts`, `src/adapters/*.ts` — ready-made ports and real adapters, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
