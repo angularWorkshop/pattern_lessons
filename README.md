@@ -1,26 +1,15 @@
-# Добавить provider factory для разных способов оплаты без изменения вызывающего кода.
+# Payment provider factory without changes to the calling code
 
-Answer branch for the EduTec Design Patterns course.
+The payment provider factory picks a provider with a `switch`, so each new payment method means editing the factory. Make the factory keep a list of registered methods and know no concrete provider, add a new method, installments, and register all methods in one place. The checkout code must not change.
 
-## Why this exercise exists
+## Files
 
-Topic: Factory Function и Factory Method
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `creation function`
-- `selection rule`
-- `stable caller API`
-- Add a note that mentions `pattern` and `factory`.
+- `src/payment-factory.ts` — `createPaymentProviderFactory`: rewrite it
+- `src/providers/installments.ts` — `createInstallmentsProvider`: write it
+- `src/payments.ts` — `createPayments`: register the methods
+- `src/payment-provider.ts`, `src/providers/card.ts`, `src/providers/sbp.ts`, `src/checkout.ts` — ready (do not change)
+- `tests/unit/payments.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
