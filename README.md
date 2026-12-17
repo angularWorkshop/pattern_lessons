@@ -1,26 +1,15 @@
-# Переписать расчёт скидки с `switch` на strategy map.
+# The Strategy pattern: from a discount `switch` to a strategy map
 
-Answer branch for the EduTec Design Patterns course.
+The checkout computes the discount in one `switch` on the promo kind, and every new promo has meant another `case`. Move each rule into its own function in a strategy map, and write a calculator that takes the map as a parameter: it picks the strategy by the promo kind, keeps the discount between zero and the subtotal, and rejects unknown kinds. A new promo kind must be one more entry in a map, with no change to the calculator.
 
-## Why this exercise exists
+## Files
 
-Topic: Strategy: заменить ветвление набором правил
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `strategy interface`
-- `strategy map`
-- `open extension`
-- Add a note that mentions `pattern` and `strategy`.
+- `src/discount-strategies.ts` — `discountStrategies`: write it
+- `src/discount.ts` — `createDiscountCalculator`: write it; the old `switch` in the starter code shows today's rules
+- `src/checkout.ts` — cart, promo, strategy and calculator types, `formatCents`, ready (do not change)
+- `src/checkout-summary.ts` — the checkout summary that uses a calculator, ready (do not change)
+- `tests/unit/discount-strategies.test.ts`, `tests/unit/discount.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
