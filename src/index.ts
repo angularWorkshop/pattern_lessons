@@ -1,46 +1,8 @@
-export type ExerciseStatus = 'draft' | 'completed';
-
-export interface PatternExerciseResult {
-  readonly course: 'DESIGN_PATTERNS';
-  readonly topic: string;
-  readonly exercise: string;
-  readonly pattern: string;
-  readonly status: ExerciseStatus;
-  readonly implementedArtifacts: readonly string[];
-  readonly notes: string;
-}
-
-export const exerciseContract = {
-  course: 'DESIGN_PATTERNS',
-  topic: "Проект: Course Widget SDK",
-  exercise: "Собрать facade SDK, подключить decorator и покрыть публичный API тестами.",
-  requiredArtifacts: [
-  "public facade API",
-  "hidden subsystem",
-  "orchestration method"
-] as const,
-} as const;
-
-export function createPatternExercisePlan(): PatternExerciseResult {
-  return {
-    course: exerciseContract.course,
-    topic: exerciseContract.topic,
-    exercise: exerciseContract.exercise,
-    pattern: "facade",
-    status: 'draft',
-    implementedArtifacts: [],
-    notes: 'План готов: осталось реализовать контракт упражнения.',
-  };
-}
-
-export function completePatternExercise(): PatternExerciseResult {
-  return {
-    course: exerciseContract.course,
-    topic: exerciseContract.topic,
-    exercise: exerciseContract.exercise,
-    pattern: "facade",
-    status: "draft",
-    implementedArtifacts: [],
-    notes: "TODO: explain the completed design pattern solution here.",
-  };
-}
+// TODO: this is the public entry of the package, and today it exposes every internal piece.
+// Partners should get the facade and the SDK types, nothing else.
+export * from './sdk';
+export * from './sdk-types';
+export * from './course-source';
+export * from './renderers';
+export * from './adapters/course-v1';
+export * from './adapters/course-v2';
