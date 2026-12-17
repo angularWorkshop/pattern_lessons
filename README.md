@@ -1,26 +1,16 @@
-# Убрать explosion классов exporter-ов через Bridge и покрыть комбинации тестами.
+# The Bridge pattern: stop the explosion of exporter classes
 
-Answer branch for the EduTec Design Patterns course.
+The progress report can be exported as CSV, JSON, or Markdown, and sent to a download, the clipboard, or cloud storage. The old exporter in `src/legacy-export.ts` has a branch for each of the nine combinations. Split it into three formats and three destinations joined by one `createExporter`, so a new format or a new destination is one new object. Every combination must do exactly what the old code did.
 
-## Why this exercise exists
+## Files
 
-Topic: Bridge: разделить абстракцию и реализацию
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `abstraction layer`
-- `implementation interface`
-- `independent variation`
-- Add a note that mentions `pattern` and `bridge`.
+- `src/formats.ts` — `csvFormat`, `jsonFormat`, `markdownFormat`: write `render`
+- `src/destinations.ts` — `toDownload`, `toClipboard`, `toCloud`: write them
+- `src/exporter.ts` — `createExporter`: write it
+- `src/report.ts` — report, file, format, destination and dependency types, `slugify`, ready (do not change)
+- `src/legacy-export.ts` — the old exporter, the reference for the texts, ready (do not change)
+- `tests/unit/formats.test.ts`, `tests/unit/exporter.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
