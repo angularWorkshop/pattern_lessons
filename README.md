@@ -1,26 +1,15 @@
-# Подключить async flow: retry, cancellation, optimistic update и undo.
+# Learning dashboard async flow: retries, cancellation, optimistic updates and rollback
 
-Answer branch for the EduTec Design Patterns course.
+The dashboard state layer from the previous exercise is ready: types, store, actions, reducer, selectors and view model. Now connect it to the server. Teach the reducer to take a completed exercise back, load courses with retries and cancellation, and mark exercises as done before the server answers, with rollback on failure and undo.
 
-## Why this exercise exists
+## Files
 
-Topic: Проект: Learning Dashboard Flow
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `retry policy`
-- `backoff delay`
-- `idempotency guard`
-- Add a note that mentions `pattern` and `retry`.
+- `src/reducer.ts` — add the `exerciseReverted` branch
+- `src/loader.ts` — `createDashboardLoader`: loading with retries and cancellation
+- `src/progress-sync.ts` — `createProgressSync`: optimistic completion, rollback and undo
+- `src/api.ts`, `src/types.ts`, `src/store.ts`, `src/actions.ts`, `src/selectors.ts`, `src/view-model.ts` — ready-made code, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
