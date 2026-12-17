@@ -1,0 +1,5 @@
+export const TEST_NOW = new Date('2026-12-17T12:00:00.000Z');
+export const COMPLETED_AT = '2026-12-01T10:00:00.000Z';
+export const CERTIFICATE_ISSUED_AT = '2026-12-02T10:00:00.000Z';
+export const ACCESS_UNTIL = '2027-06-01T00:00:00.000Z';
+export const EXPIRED_AT = '2026-11-30T00:00:00.000Z';
