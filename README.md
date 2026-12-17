@@ -1,26 +1,14 @@
-# Реализовать restore draft-формы после отмены изменений.
+# The Memento pattern: restore a form draft after canceled changes
 
-Answer branch for the EduTec Design Patterns course.
+A profile form on the learning platform. Give the form snapshots as plain data, then write a keeper for them: "Cancel" returns the form to where editing started, autosave puts a draft into storage, after a reload the draft comes back, and a draft that is too old, broken or of another version is thrown away.
 
-## Why this exercise exists
+## Files
 
-Topic: Memento: снимок состояния для undo и восстановления
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `snapshot object`
-- `restore method`
-- `history stack`
-- Add a note that mentions `pattern` and `memento`.
+- `src/profile-form.ts` — `snapshot` and `restore` of `ProfileForm`: write them (the edit methods are ready)
+- `src/draft-keeper.ts` — `createDraftKeeper`: write it
+- `src/profile.ts` — form types, `FormMemento`, constants and an in-memory `MemoryStorage`, ready (do not change)
+- `tests/unit/profile-form.test.ts`, `tests/unit/draft-keeper.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
