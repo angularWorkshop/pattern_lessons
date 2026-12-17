@@ -1,26 +1,15 @@
-# Реализовать import pipeline через Template Method.
+# The Template Method pattern: a student import pipeline
 
-Answer branch for the EduTec Design Patterns course.
+Teachers bring student lists as CSV files and as JSON exports from another LMS. Write the common import algorithm once, in the base class: parse, validate each row, convert it, skip duplicates, save everything in one call and return a report. Then write two subclasses that fill in only the steps of their format.
 
-## Why this exercise exists
+## Files
 
-Topic: Template Method: общий алгоритм с изменяемыми шагами
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `algorithm skeleton`
-- `custom step`
-- `invariant order`
-- Add a note that mentions `pattern` and `template method`.
+- `src/import-pipeline.ts` — the `ImportPipeline` base class with the `run` template method: write it
+- `src/csv-import.ts` — `CsvRosterImport`: write its steps
+- `src/lms-import.ts` — `LmsRosterImport`: write its steps
+- `src/student.ts` — `Student`, the report types, `StudentStore`, `MemoryStudentStore` and `DEFAULT_GROUP`, ready (do not change)
+- `tests/unit/import-pipeline.test.ts`, `tests/unit/roster-imports.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
