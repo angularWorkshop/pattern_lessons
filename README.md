@@ -1,26 +1,15 @@
-# Собрать factory presets для тестовых пользователей через безопасное копирование.
+# Prototype: test user presets with safe copying
 
-Starter branch for the EduTec Design Patterns course.
+Platform tests need ready-made users: a student, a mentor, an admin, a premium student. Each preset is a prototype object. A test asks for a user by preset name, gets a full copy with its own id and email, changes what it needs, and nothing leaks into the preset or into the next test. Write the deep copy and the set of presets.
 
-## Why this exercise exists
+## Files
 
-Topic: Prototype, clone и создание состояния без мутаций
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `creation function`
-- `selection rule`
-- `stable caller API`
-- Add a note that mentions `pattern` and `factory`.
+- `src/copy.ts` — `deepCopy(value)`: write it
+- `src/user-presets.ts` — `createUserPresets()`: `register`, `extend`, `create`, `names`; write it
+- `src/test-user.ts` — `TestUser`, `UserPrototype`, `UserOverrides`, `UserPresets`, ready (do not change)
+- `src/presets.ts` — the platform presets built with your code, ready (do not change)
+- `tests/unit/copy.test.ts`, `tests/unit/user-presets.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
