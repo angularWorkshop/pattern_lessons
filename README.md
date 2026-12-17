@@ -1,26 +1,14 @@
-# Реализовать builder для настройки dashboard widgets.
+# Builder for configuring dashboard widgets
 
-Answer branch for the EduTec Design Patterns course.
+A dashboard widget has a kind, a title, a size, a position, a refresh interval, filters and a hidden flag. Write a builder that sets them step by step: every step returns a new builder, the old one stays as it was, and `build()` returns the config. The student dashboard preset makes two charts from one base builder and relies on this.
 
-## Why this exercise exists
+## Files
 
-Topic: Builder для сложной конфигурации
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `step builder`
-- `valid config`
-- `final build method`
-- Add a note that mentions `pattern` and `builder`.
+- `src/widget-builder.ts` — `widget(kind)`: write it
+- `src/widget.ts` — `WidgetConfig`, `WidgetBuilder`, `GRID_COLUMNS`, ready (do not change)
+- `src/presets.ts` — the student dashboard built with your builder, ready (do not change)
+- `tests/unit/widget-builder.test.ts`, `tests/unit/presets.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
