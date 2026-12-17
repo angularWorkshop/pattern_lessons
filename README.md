@@ -1,26 +1,16 @@
-# Упростить переусложнённый модуль, удалив лишний паттерн без потери тестового покрытия.
+# Simplify an overengineered module by removing an unnecessary pattern
 
-Starter branch for the EduTec Design Patterns course.
+Prices on course cards and in the cart go through a factory, an abstract class, its only implementation and a registry, all around one formatting job. The shared formatter in the registry also keeps options between calls. Fold the module into one `formatPrice` function, make the callers use it directly, and keep the formatting behavior the same.
 
-## Why this exercise exists
+## Files
 
-Topic: Как выбрать паттерн и не уйти в overengineering
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem statement`
-- `trade-off note`
-- `simpler alternative`
-- Add a note that mentions `pattern` and `decision`.
+- `src/price-format.ts` — `formatPrice`: simplify it, remove the factory, the classes and the registry
+- `src/course-card.ts` — `courseCardPrice`: switch it to `formatPrice`
+- `src/cart-summary.ts` — `cartSummary`: switch it to `formatPrice`
+- `src/types.ts` — card and cart types, ready (do not change)
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
+- `tests/types/simplified.types.ts` — type checks for `tsc`: the removed names must be gone (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
