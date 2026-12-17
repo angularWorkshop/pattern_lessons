@@ -1,26 +1,14 @@
-# Найти баг shared singleton state между тестами и исправить его через явную инициализацию.
+# Find and fix singleton state that leaks from test to test
 
-Starter branch for the EduTec Design Patterns course.
+The course catalog uses one shared client: `initCourseClient` creates it at startup, `getCourseClient` returns it anywhere in the code, `resetCourseClient` drops it between tests. Tests that pass on their own fail when run together: a course loaded in one test shows up in the next one, a locale from one client reaches another, and code that forgot to initialize the client quietly talks to the real API. Find what survives from one test to the next and fix it.
 
-## Why this exercise exists
+## Files
 
-Topic: Singleton, Registry и общий ресурс без глобального хаоса
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `single resource boundary`
-- `reset path`
-- `test isolation`
-- Add a note that mentions `pattern` and `singleton`.
+- `src/client-instance.ts` — `initCourseClient`, `getCourseClient`, `resetCourseClient`: find and fix the bugs
+- `src/course-client.ts` — the `CourseClient` class: find and fix the bugs
+- `src/course.ts` — `Course` and `ClientConfig` types, ready (do not change)
+- `tests/unit/course-client.test.ts`, `tests/unit/client-instance.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
