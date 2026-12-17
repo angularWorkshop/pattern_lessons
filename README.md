@@ -1,26 +1,14 @@
-# Выделить seam для внешней зависимости и заменить прямой вызов на передаваемый dependency.
+# Extract a seam for an external dependency and pass it as a parameter
 
-Answer branch for the EduTec Design Patterns course.
+`loadLessonOutline` and `openLesson` call the global `fetch` themselves, so a test cannot run them without a network. Add a seam: let the caller pass a `Fetcher` as the last argument, with the real network as the default. Old calls without the argument keep working; tests pass a fake and check what was requested.
 
-## Why this exercise exists
+## Files
 
-Topic: Safe refactoring: тесты, швы и маленькие шаги
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `src/outline.ts` — `loadLessonOutline(lessonId, fetcher?)`: add the seam
+- `src/lesson-page.ts` — `openLesson(lessonId, fetcher?)`: add the seam and pass it down
+- `src/http.ts` — the `Fetcher` type, `browserFetcher` and the data types, ready (do not change)
+- `tests/unit/seam.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
