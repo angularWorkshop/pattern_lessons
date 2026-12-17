@@ -1,26 +1,14 @@
-# Создать visitor для подсчёта статистики content tree урока.
+# The Visitor pattern: statistics for a lesson content tree
 
-Answer branch for the EduTec Design Patterns course.
+A lesson on the platform is a tree of plain data: the lesson, sections, text, code blocks, quizzes and images. The node types are ready in `src/content.ts`, together with the `ContentVisitor<R>` type that has one handler per node type. Write `visit`, which walks the tree and calls the right handler, and the statistics visitor that counts sections, words, code blocks and lines, quizzes and images, plus the reading time.
 
-## Why this exercise exists
+## Files
 
-Topic: Visitor: новые операции над стабильной структурой
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `stable node shape`
-- `visitor operation`
-- `exhaustive traversal`
-- Add a note that mentions `pattern` and `visitor`.
+- `src/visit.ts` — `visit`: write it (`ContentVisitor<R>` is ready)
+- `src/stats.ts` — `statsVisitor` and `lessonStats`: write them (`LessonStats` and `WORDS_PER_MINUTE` are ready)
+- `src/content.ts` — node types and `sampleLesson`, ready (do not change)
+- `tests/unit/visit.test.ts`, `tests/unit/stats.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
