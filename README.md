@@ -1,26 +1,14 @@
-# Зафиксировать golden master для legacy formatter.
+# Capture the golden master of a legacy formatter
 
-Starter branch for the EduTec Design Patterns course.
+The weekly progress email is built by `formatDigest`, legacy code from 2019 that nobody fully understands. Before anyone changes it, its current output has to be pinned down. Write `recordGoldenMaster` and `compareWithGoldenMaster`, then pick inputs in `tests/student/golden-inputs.ts` that cover every branch of the formatter: the master recorded on them must catch seven broken versions of it.
 
-## Why this exercise exists
+## Files
 
-Topic: Golden Master и Strangler Fig для безопасного переписывания
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `golden master`
-- `routing seam`
-- `migration step`
-- Add a note that mentions `pattern` and `migration`.
+- `src/testing/golden-master.ts` — `recordGoldenMaster`, `compareWithGoldenMaster`
+- `tests/student/golden-inputs.ts` — your inputs for the golden master
+- `src/legacy-digest.ts`, `src/digest.ts` — the legacy formatter and its types, do not change
+- `tests/unit/*.test.ts` — checks of the tools and of your inputs (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
