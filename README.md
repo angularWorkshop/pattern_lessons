@@ -1,26 +1,19 @@
-# Спроектировать слои, порты и use-cases Course Runtime.
+# Layers, ports and use cases of the Course Runtime
 
-Starter branch for the EduTec Design Patterns course.
+The Course Runtime is the part of the learning platform that starts lessons, records completed exercises and builds the course outline for a student. The domain rules and in-memory fakes are ready. Describe the ports the application needs (course catalog, progress store, clock) and write three use cases that depend only on these ports and the domain.
 
-## Why this exercise exists
+## Files
 
-Topic: Проект: Course Runtime Architecture
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `src/application/ports.ts` — `CourseCatalog`, `ProgressStore`, `Clock`: describe them
+- `src/application/start-lesson.ts` — `createStartLesson`: write it
+- `src/application/complete-exercise.ts` — `createCompleteExercise`: write it
+- `src/application/course-outline.ts` — `createGetCourseOutline`: write it
+- `src/application/course-runtime.ts` — `createCourseRuntime`, assembles the three use cases, ready (do not change)
+- `src/domain/course.ts` — course and progress types and rules, ready (do not change)
+- `src/testing/*.ts` — in-memory catalog, progress store, fixed clock and a sample course, ready (do not change)
+- `tests/unit/*.test.ts` — behavior and dependency rule checks (read them, do not change)
+- `tests/types/ports.types.ts` — type checks for `tsc` (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
