@@ -1,26 +1,14 @@
-# Реализовать error handling chain для API-ответов.
+# The Chain of Responsibility pattern: handling API errors
 
-Starter branch for the EduTec Design Patterns course.
+The course API client sends requests and turns answers into results. Errors go through a chain of handlers: 401 refreshes the session and repeats the request once, 429 waits and repeats up to three attempts, 404 becomes an empty result, 5xx is reported and passed on. An error nobody handles gets a fallback result. Write the client with the chain, the handlers and the course API that puts them together.
 
-## Why this exercise exists
+## Files
 
-Topic: Chain of Responsibility: цепочка обработчиков
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `handler contract`
-- `next handler`
-- `fallback result`
-- Add a note that mentions `pattern` and `chain`.
+- `src/api-client.ts` — `createApiClient`: write it
+- `src/handlers.ts` — `refreshOn401`, `retryOn429`, `notFoundAsEmpty`, `reportServerErrors`, `createCourseApi`: write them
+- `src/http.ts` — request, response, result and handler types, ready (do not change)
+- `tests/unit/api-client.test.ts`, `tests/unit/handlers.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
