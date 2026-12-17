@@ -10,7 +10,7 @@ describe('student dashboard preset', () => {
       size: { cols: 2, rows: 1 },
       position: { col: 1, row: 2 },
       refreshSeconds: 300,
-      filters: { metric: 'minutes', course: 'ts' },
+      filters: { course: 'ts', metric: 'minutes' },
       hidden: false,
     });
     expect(exercises).toEqual({
