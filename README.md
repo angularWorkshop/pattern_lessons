@@ -1,26 +1,14 @@
-# Реализовать reducer для состояния списка упражнений.
+# A reducer for the exercise list state
 
-Answer branch for the EduTec Design Patterns course.
+The exercise list of a lesson is loaded, selected, filtered and updated after every attempt, and today each handler changes the state in its own way. Write a reducer: a pure function that takes the state and an action and returns the next state without changing the old one, and a small store that runs it on `dispatch` and notifies subscribers.
 
-## Why this exercise exists
+## Files
 
-Topic: Reducer: предсказуемое изменение состояния
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `action contract`
-- `pure reducer`
-- `table-driven cases`
-- Add a note that mentions `pattern` and `reducer`.
+- `src/exercise-list-reducer.ts` — `exerciseListReducer`: write it (`initialState` is ready)
+- `src/store.ts` — `createStore`: write it (`Store` is ready)
+- `src/exercise-list-types.ts` — state, actions and `Reducer` types, ready (do not change)
+- `tests/unit/exercise-list-reducer.test.ts`, `tests/unit/store.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
