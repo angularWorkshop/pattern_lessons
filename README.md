@@ -1,26 +1,14 @@
-# Реализовать policy, которая решает, можно ли открыть финальный проект курса.
+# The access policy for the final course project
 
-Answer branch for the EduTec Design Patterns course.
+A student may open the final project only when every exercise is done, the final quiz is passed, the course is paid for and the account is not blocked. Write small composable specifications (`spec`, `and`, `or`, `not`, `decide`) that answer "yes or no" and explain every refusal, then build the final project policy from them.
 
-## Why this exercise exists
+## Files
 
-Topic: DDD-lite: Entity, Value Object, Policy и Specification
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `value object`
-- `policy rule`
-- `specification check`
-- Add a note that mentions `pattern` and `ddd`.
+- `src/specification.ts` — `spec`, `and`, `or`, `not`, `decide`
+- `src/final-project-policy.ts` — the requirements, `finalProjectPolicy` and `canOpenFinalProject`
+- `src/candidate.ts` — ready-made `Candidate` type, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
