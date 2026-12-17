@@ -1,26 +1,15 @@
-# Собрать state machine для проверки задания с разрешёнными переходами.
+# The State pattern: a state machine for exercise review
 
-Starter branch for the EduTec Design Patterns course.
+A submitted exercise goes through review: draft, submitted, in review, changes requested, approved. Today the review screen checks flags in every handler, and a mentor once approved a draft. Write the transition table and a function that moves a submission only along it, and a submission object that keeps its state, counts attempts, needs a comment when changes are requested, and records every transition.
 
-## Why this exercise exists
+## Files
 
-Topic: State: поведение зависит от состояния объекта
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `finite statuses`
-- `allowed transition`
-- `illegal action guard`
-- Add a note that mentions `pattern` and `state`.
+- `src/review-machine.ts` — `transitions`, `nextState`, `allowedEvents`: write them
+- `src/submission.ts` — `createSubmission`: write it
+- `src/review-types.ts` — states, events, transition record, `MAX_ATTEMPTS`, ready (do not change)
+- `src/review-buttons.ts` — the review screen buttons that use `can`, ready (do not change)
+- `tests/unit/review-machine.test.ts`, `tests/unit/submission.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
