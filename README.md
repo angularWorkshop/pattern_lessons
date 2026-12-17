@@ -1,26 +1,14 @@
-# Передать `clock` и `httpClient` как зависимости вместо прямых вызовов.
+# Pass the clock and the HTTP client as dependencies instead of direct calls
 
-Starter branch for the EduTec Design Patterns course.
+The study streak service and the deadline reminder service call `new Date()`, `Date.now()` and `fetch` themselves, so their tests depend on the real time and the network. Make both services receive a `Clock` and an `HttpClient` as dependencies: `createStreakService({ clock, http })` and `createReminderService({ clock, http })`. The interfaces and their real implementations are ready.
 
-## Why this exercise exists
+## Files
 
-Topic: Dependency Inversion: зависеть от роли, а не от детали
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `src/streak.ts` — `createStreakService`: take the dependencies
+- `src/reminders.ts` — `createReminderService`: take the dependencies
+- `src/deps.ts` — `Clock`, `HttpClient`, `ServiceDeps`, `systemClock`, `fetchHttpClient`, ready (do not change)
+- `tests/unit/services.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
