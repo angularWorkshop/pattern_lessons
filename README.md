@@ -1,26 +1,15 @@
-# Сделать virtual proxy, который создаёт тяжёлый сервис только при первом вызове.
+# The Proxy pattern: a heavy service created on the first call
 
-Answer branch for the EduTec Design Patterns course.
+The code checker on the lesson page is heavy: it loads a sandbox and a compiler, and most students open a lesson only to read it. Write a lazy value that loads something once, on the first request, and a virtual proxy with the same `CodeChecker` interface that loads the real checker only when the first check or format is called. The run panel takes the proxy instead of the real checker and does not change.
 
-## Why this exercise exists
+## Files
 
-Topic: Proxy: контроль доступа, lazy loading и защита дорогих операций
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `access boundary`
-- `lazy call`
-- `protected target`
-- Add a note that mentions `pattern` and `proxy`.
+- `src/lazy.ts` — `createLazy`: write it
+- `src/lazy-checker.ts` — `createLazyChecker`: write it
+- `src/code-checker.ts` — checker types, ready (do not change)
+- `src/run-panel.ts` — the run panel that uses `CodeChecker`, ready (do not change)
+- `tests/unit/lazy.test.ts`, `tests/unit/lazy-checker.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
