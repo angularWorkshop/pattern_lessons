@@ -1,26 +1,14 @@
-# Добавить cache decorator для read-only запроса и проверить повторный вызов тестом.
+# The Decorator pattern: a cache for a read-only request
 
-Starter branch for the EduTec Design Patterns course.
+The course catalog sends every `getCourse` and `search` to the API, even when the same course was loaded a second ago. Write a `withCache` decorator that keeps the call shape of an async function and remembers its answers by arguments for a set time, then put the catalog reads behind it and make a rename drop the stale entries.
 
-## Why this exercise exists
+## Files
 
-Topic: Decorator: добавить поведение, не ломая основу
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `base behavior`
-- `wrapper function`
-- `preserved contract`
-- Add a note that mentions `pattern` and `decorator`.
+- `src/with-cache.ts` — `withCache`: write it
+- `src/catalog.ts` — `createCatalog`: add caching to it
+- `src/types.ts` — `AsyncFn`, `CachedFn`, `Clock`, catalog types, ready (do not change)
+- `tests/unit/with-cache.test.ts`, `tests/unit/catalog.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
