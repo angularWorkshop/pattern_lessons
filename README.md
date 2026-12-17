@@ -1,26 +1,15 @@
-# Исправить утечку listener-ов после удаления виджета.
+# Find and fix a listener leak after a widget is removed
 
-Answer branch for the EduTec Design Patterns course.
+The course sidebar shows a progress widget that listens to progress events, sends an analytics heartbeat and loads a summary when mounted. Users report that a closed widget keeps reacting to progress and keeps sending analytics, and after a few tab switches one event updates the sidebar several times. The code looks fine at first sight: find the leaks in the widget and in the host that swaps widgets, and fix them.
 
-## Why this exercise exists
+## Files
 
-Topic: Observer и Pub/Sub: событие без жёсткой связи
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `subscribe API`
-- `emit flow`
-- `unsubscribe cleanup`
-- Add a note that mentions `pattern` and `observer`.
+- `src/progress-widget.ts` — `ProgressWidget` with `mount` and `destroy`: find and fix the bugs
+- `src/widget-host.ts` — `WidgetHost` that opens one widget per tab: find and fix the bug
+- `src/emitter.ts` — the event source `TypedEmitter` with `on`, `off`, `emit`, `listenerCount`, ready (do not change)
+- `src/events.ts` — the event map `ProgressEvents`, ready (do not change)
+- `tests/unit/progress-widget.test.ts`, `tests/unit/widget-host.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
