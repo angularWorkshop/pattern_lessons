@@ -1,26 +1,16 @@
-# Разделить команды и запросы в модуле progress.
+# Separate commands and queries in the progress module
 
-Starter branch for the EduTec Design Patterns course.
+The old `LegacyProgress` mixes changes and questions: completing an exercise returns the percent, asking for the next exercise marks it as opened, asking for the percent cleans the stored data. Split the module: commands change the progress and return nothing, queries answer questions and never write to the store.
 
-## Why this exercise exists
+## Files
 
-Topic: CQRS-lite и event log для frontend-фич
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `command side`
-- `query side`
-- `event log`
-- Add a note that mentions `pattern` and `cqrs`.
+- `src/progress-commands.ts` — `createProgressCommands`: write it
+- `src/progress-queries.ts` — `createProgressQueries`: write it
+- `src/progress-api.ts` — `ProgressCommands` and `ProgressQueries`, ready (do not change)
+- `src/progress-store.ts` — `ProgressData`, `ProgressStore`, `Clock` and an in-memory store, ready (do not change)
+- `src/legacy-progress.ts` — the old module, to read (do not change)
+- `tests/unit/progress-cqrs.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
