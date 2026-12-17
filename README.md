@@ -1,26 +1,15 @@
-# Собрать mediator для search-flow с фильтрами и pagination.
+# The Mediator pattern: catalog search with filters and pages
 
-Answer branch for the EduTec Design Patterns course.
+The catalog search screen has a search box, a filter panel, a pager and a results list. Each part reports its own changes and knows nothing about the others. Write the pager and a mediator that creates the parts and coordinates them: a new query or filter sends the search back to page 1, every user action sends one request, and a late answer to an old query does not replace newer results.
 
-## Why this exercise exists
+## Files
 
-Topic: Mediator: координация без паутины зависимостей
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `central mediator`
-- `module coordination`
-- `no direct dependency`
-- Add a note that mentions `pattern` and `mediator`.
+- `src/pager.ts` — `Pager`: write it
+- `src/search-mediator.ts` — `createSearchMediator`: write it
+- `src/search-components.ts` — `SearchBox`, `FilterPanel`, `ResultsList`, ready (do not change)
+- `src/catalog.ts` — catalog types and the `CatalogApi` interface, ready (do not change)
+- `tests/unit/pager.test.ts`, `tests/unit/search-mediator.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
