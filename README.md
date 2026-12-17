@@ -1,4 +1,4 @@
-# Implement commands for a todo board with undo/redo.
+# The Command pattern: undo and redo on a task board
 
 The lesson todo board (`Board`) changes cards right away and remembers nothing. Turn every board action into a command object with `execute()` and `undo()`, and build a history that runs commands and steps back and forward through them. A new action after undo drops the redo branch; a command that fails does not enter the history.
 
