@@ -1,26 +1,15 @@
-# Нормализовать список sections/topics/exercises в entity store.
+# Normalize sections, topics and exercises into an entity store
 
-Starter branch for the EduTec Design Patterns course.
+The API returns a course as a tree: sections hold topics, topics hold exercises. Renaming or moving one exercise in such a tree means walking and copying it. Write entity tables (`byId` and `ids`), a function that turns the tree into flat tables linked by ids, and two updates of the normalized course: rename and move an exercise.
 
-## Why this exercise exists
+## Files
 
-Topic: Selectors и normalized state
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `normalized state`
-- `derived selector`
-- `progress projection`
-- Add a note that mentions `pattern` and `selector`.
+- `src/entity-table.ts` — `createTable`, `upsert`, `removeById`: write them
+- `src/normalize.ts` — `normalizeCourse`: write it
+- `src/course-updates.ts` — `renameExercise` and `moveExercise`: write them
+- `src/course-tree.ts`, `src/entities.ts` — the API tree types and the normalized types, ready (do not change)
+- `tests/unit/*.test.ts`, `tests/unit/fixtures.ts` — behavior checks and a sample course (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
