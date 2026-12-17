@@ -1,26 +1,15 @@
-# Реализовать commands для todo-board с undo/redo.
+# Implement commands for a todo board with undo/redo.
 
-Answer branch for the EduTec Design Patterns course.
+The lesson todo board (`Board`) changes cards right away and remembers nothing. Turn every board action into a command object with `execute()` and `undo()`, and build a history that runs commands and steps back and forward through them. A new action after undo drops the redo branch; a command that fails does not enter the history.
 
-## Why this exercise exists
+## Files
 
-Topic: Command: действие как объект
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `command object`
-- `execute method`
-- `undo/history path`
-- Add a note that mentions `pattern` and `command`.
+- `src/commands.ts` — `addCardCommand`, `moveCardCommand`, `removeCardCommand`: write them
+- `src/history.ts` — `CommandHistory` with `run`, `undo`, `redo`, `canUndo`, `canRedo`: write it
+- `src/board.ts` — the board and its cards, ready (do not change)
+- `src/command.ts` — the `Command` interface, ready (do not change)
+- `tests/unit/commands.test.ts`, `tests/unit/history.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
