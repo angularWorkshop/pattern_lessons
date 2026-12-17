@@ -1,26 +1,15 @@
-# Реализовать PaymentIntegrationFactory, которая создаёт provider, validator и formatter одной платёжной системы.
+# Abstract Factory: provider, validator, and formatter of one payment system
 
-Starter branch for the EduTec Design Patterns course.
+The course checkout supports two payment methods: a card and an invoice for companies. Each method needs three parts that only work together: a validator for the form fields, a provider that sends the payment to the API, and a formatter for the receipt line. Write a factory for each method that creates all three parts around one API client, and the checkout function that pays through any such factory.
 
-## Why this exercise exists
+## Files
 
-Topic: Abstract Factory: семейства связанных объектов
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `creation function`
-- `selection rule`
-- `stable caller API`
-- Add a note that mentions `pattern` and `factory`.
+- `src/integrations.ts` — `createCardIntegration`, `createInvoiceIntegration`: write them
+- `src/checkout.ts` — `payForCourse`: write it
+- `src/payment.ts` — interfaces of the parts and of the factory, ready (do not change)
+- `src/money.ts` — `toDecimal` and `formatAmount`, ready (do not change)
+- `tests/unit/integrations.test.ts`, `tests/unit/checkout.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
