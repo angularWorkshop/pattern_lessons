@@ -1,26 +1,15 @@
-# Реализовать расчёт completion для дерева course sections/topics/exercises.
+# The Composite pattern: completion across sections, topics, and exercises
 
-Starter branch for the EduTec Design Patterns course.
+A course is a tree: sections hold topics, topics hold exercises. Write an exercise and a group that share one `CourseNode` interface, so the course page can ask any node for its progress, its next unfinished exercise, and its outline. The course percent comes from counting exercises on every level, is rounded down, and an empty section does not break it.
 
-## Why this exercise exists
+## Files
 
-Topic: Composite: дерево элементов с единым API
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `leaf node`
-- `composite node`
-- `recursive operation`
-- Add a note that mentions `pattern` and `composite`.
+- `src/percent.ts` — `toPercent`: write it
+- `src/course-tree.ts` — `createExercise` and `createGroup`: write them
+- `src/course-node.ts` — the `CourseNode` interface, progress types and `indent`, ready (do not change)
+- `src/course-summary.ts` — the course page summary that uses `CourseNode`, ready (do not change)
+- `tests/unit/percent.test.ts`, `tests/unit/course-tree.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
