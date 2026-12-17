@@ -1,26 +1,16 @@
-# Исправить интерфейс storage, где read-only реализация вынуждена иметь метод `save`.
+# Fix a storage interface that forces a read-only implementation to have `save`
 
-Answer branch for the EduTec Design Patterns course.
+The progress storage interface has `load`, `save` and `clear`, so the read-only snapshot storage that teachers use for previews has to fake `save` and `clear` by throwing. Split the interface into a reader and a writer, make the snapshot only a reader, and make the progress summary depend only on reading.
 
-## Why this exercise exists
+## Files
 
-Topic: Liskov и Interface Segregation на простых API
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `src/progress-store.ts` — `ProgressReader`, `ProgressWriter`, `ProgressStorage`: split the interface
+- `src/snapshot-storage.ts` — `createSnapshotStorage`: make it read-only
+- `src/progress-summary.ts` — `progressSummary`: make it depend only on reading
+- `src/memory-storage.ts`, `src/complete-lesson.ts`, `src/progress.ts` — ready (do not change)
+- `tests/unit/storage.test.ts` — behavior checks (read them, do not change)
+- `tests/types/storage.types.ts` — type checks for `tsc` (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. Until the interface is split, the terminal shows a red `TYPE ERRORS` block from `tests/types/storage.types.ts`: that is part of the task. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
