@@ -1,26 +1,15 @@
-# Покрыть legacy-функцию тестами до изменения структуры.
+# Cover a legacy function with tests before changing its structure
 
-Answer branch for the EduTec Design Patterns course.
+`calculateRefund` decides how much money a student gets back for a subscription. It has five branches, and nobody remembers why some of them look the way they do. Before anyone changes this function, pin down what it does now: write checks that pass on the real function and catch each broken version prepared in the tests. The function itself stays as it is.
 
-## Why this exercise exists
+## Files
 
-Topic: Safe refactoring: тесты, швы и маленькие шаги
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `tests/student/refund.cases.ts` — your checks, write them
+- `src/refund.ts` — `calculateRefund` and its types, ready (do not change)
+- `tests/student/refund.test.ts` — runs your checks on the real function (do not change)
+- `tests/unit/refund.check.test.ts` — checks of your checks (read it, do not change)
+- `tests/unit/mutants/refund.ts` — broken versions your checks must catch (do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
