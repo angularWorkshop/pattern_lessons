@@ -1,26 +1,14 @@
-# Добавить в builder финальную проверку обязательных полей и typed result.
+# Required fields in a builder and a typed result
 
-Answer branch for the EduTec Design Patterns course.
+The quiz question builder lets you call `build()` before the text, the options and the answer are set, and returns a draft where everything is optional. Make the builder's type track the required steps: an incomplete `build()` does not compile, a complete one returns `SingleChoiceQuestion` or `MultipleChoiceQuestion`. Check the same at runtime, plus the rules for options, answers and points.
 
-## Why this exercise exists
+## Files
 
-Topic: Builder для сложной конфигурации
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `step builder`
-- `valid config`
-- `final build method`
-- Add a note that mentions `pattern` and `builder`.
+- `src/question-builder.ts` — `QuestionBuilder` and `question()`: rewrite them
+- `src/question.ts` — the question types, ready (do not change)
+- `tests/types/question-builder.types.ts` — type checks (read them, do not change)
+- `tests/unit/question-builder.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. Until the types are right, the terminal shows `TYPE ERRORS` for `tests/types`. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
