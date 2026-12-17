@@ -1,26 +1,15 @@
-# Реализовать access proxy для premium report generator.
+# The Proxy pattern: access control for premium reports
 
-Answer branch for the EduTec Design Patterns course.
+The course progress report generator is expensive and must only run for users whose plan includes reports. Write the access rules as a pure function and a proxy that has the same `ReportGenerator` interface: it checks the current user on every call, writes each attempt to an audit log, and only then lets the call through to the real generator. The download button takes the proxy instead of the real generator and does not change.
 
-## Why this exercise exists
+## Files
 
-Topic: Proxy: контроль доступа, lazy loading и защита дорогих операций
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `access boundary`
-- `lazy call`
-- `protected target`
-- Add a note that mentions `pattern` and `proxy`.
+- `src/access-policy.ts` — `checkReportAccess`: write it
+- `src/access-proxy.ts` — `createReportAccessProxy`: write it
+- `src/report.ts` — report, user, decision and audit types, `AccessDeniedError`, ready (do not change)
+- `src/report-button.ts` — the download button that uses `ReportGenerator`, ready (do not change)
+- `tests/unit/access-policy.test.ts`, `tests/unit/access-proxy.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
