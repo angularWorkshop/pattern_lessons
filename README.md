@@ -1,26 +1,16 @@
-# Реализовать typed event emitter для course progress events.
+# The Observer pattern: a typed source of course progress events
 
-Starter branch for the EduTec Design Patterns course.
+The progress module has to tell the badge, analytics and toast code that an exercise, a topic or the whole course is done, without knowing about any of them. Write a typed event emitter (`on` with an unsubscribe function, `once`, `emit`, `listenerCount`) and a progress module that publishes `exercise-completed`, `topic-completed` and `course-completed` through it.
 
-## Why this exercise exists
+## Files
 
-Topic: Observer и Pub/Sub: событие без жёсткой связи
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `subscribe API`
-- `emit flow`
-- `unsubscribe cleanup`
-- Add a note that mentions `pattern` and `observer`.
+- `src/emitter.ts` — `TypedEmitter`: write it
+- `src/course-progress.ts` — `createCourseProgress`: write it
+- `src/events.ts` — the event map `ProgressEvents` and `ProgressPublisher`, ready (do not change)
+- `src/course.ts` — the course outline and sample data, ready (do not change)
+- `tests/unit/emitter.test.ts`, `tests/unit/course-progress.test.ts` — behavior checks (read them, do not change)
+- `tests/types/emitter.types.ts` — type checks for `tsc` (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
