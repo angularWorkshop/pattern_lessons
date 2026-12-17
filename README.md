@@ -1,26 +1,17 @@
-# Написать contract-тесты для двух реализаций одного reader-интерфейса.
+# Check two implementations of one interface with shared contract tests
 
-Starter branch for the EduTec Design Patterns course.
+Progress comes from two places: the browser storage (`createLocalProgressReader`) and the platform API (`createHttpProgressReader`). Both implement `ProgressReader`. Write one set of contract checks that says what any reader must do; the same checks run on both real readers and must catch each broken reader prepared in the tests.
 
-## Why this exercise exists
+## Files
 
-Topic: Liskov и Interface Segregation на простых API
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `tests/student/progress-reader.cases.ts` — your contract checks, write them
+- `src/progress-reader.ts` — `Progress`, `ProgressReader`, `ReaderFactory`, ready (do not change)
+- `src/local-reader.ts`, `src/http-reader.ts` — the two readers, ready (do not change)
+- `tests/reader-factories.ts` — creates each real reader with given data (do not change)
+- `tests/student/progress-reader.test.ts` — runs your checks on both readers (do not change)
+- `tests/unit/contract.check.test.ts` — checks of your checks (read it, do not change)
+- `tests/unit/mutants/readers.ts` — broken readers your checks must catch (do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
