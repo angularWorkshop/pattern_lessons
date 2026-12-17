@@ -1,26 +1,15 @@
-# Преобразовать Course domain model в CourseCardViewModel.
+# A course card view model from the domain model
 
-Starter branch for the EduTec Design Patterns course.
+The catalog card shows a course: level, price, total duration, number of lessons, tags, progress and the button text. Today these conditions would live in the template. Write the formatting functions and a factory that turns the domain `Course` and the student progress into a `CourseCardViewModel`: plain data the ready template only places on the card.
 
-## Why this exercise exists
+## Files
 
-Topic: MVC, MVP, MVVM и ViewModel без исторической каши
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `domain model`
-- `view model`
-- `presentation rule`
-- Add a note that mentions `pattern` and `viewmodel`.
+- `src/format.ts` — `formatPrice` and `formatDuration`: write them
+- `src/course-card-view-model.ts` — `toCourseCardViewModel`: write it
+- `src/course.ts` — domain types and `CourseCardViewModel`, ready (do not change)
+- `src/course-card-template.ts` — `renderCourseCard`, the card template, ready (do not change)
+- `tests/unit/format.test.ts`, `tests/unit/course-card-view-model.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
