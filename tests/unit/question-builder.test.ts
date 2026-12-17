@@ -60,6 +60,7 @@ describe('question builder: result', () => {
     expect(first).toMatchObject({ text: 'Is Builder creational?', answer: 'Yes', points: 2 });
     expect(second).toMatchObject({ text: 'Is Adapter creational?', answer: 'No', points: 2 });
     expect(first.options).not.toBe(second.options);
+    expect(() => forceBuild(yesNo)).toThrow('Question is missing: text, answer');
   });
 });
 
