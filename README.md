@@ -1,26 +1,14 @@
-# Создать async iterator для постраничной загрузки course activity events.
+# An async iterator for paged loading of activity events
 
-Starter branch for the EduTec Design Patterns course.
+The activity API returns course events page by page, with a cursor to the next page. Write an async iterator over it: pages and then single events that load the next page only when the loop needs it, stop on a repeated cursor and can be iterated again. On top of it, write a "load more" reader that hands out events in chunks of any size and can be closed.
 
-## Why this exercise exists
+## Files
 
-Topic: Iterator: обход коллекции без знания её внутренностей
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `iterator protocol`
-- `next result`
-- `hidden collection shape`
-- Add a note that mentions `pattern` and `iterator`.
+- `src/activity-feed.ts` — `activityPages`, `activityEvents`: write them
+- `src/load-more.ts` — `createLoadMore`: write it
+- `src/activity.ts` — event and page types, the `ActivityApi` interface and `DEFAULT_PAGE_SIZE`, ready (do not change)
+- `tests/unit/activity-feed.test.ts`, `tests/unit/load-more.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
