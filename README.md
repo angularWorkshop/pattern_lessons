@@ -1,26 +1,14 @@
-# Собрать validation chain для формы регистрации.
+# The Chain of Responsibility pattern: validating a registration form
 
-Answer branch for the EduTec Design Patterns course.
+The sign-up form of the platform is checked in steps: required fields, email normalization, email format, password strength, password confirmation, and finally a server request that the email is free. Write a chain that runs such steps in order, stops at the first failure and lets a step pass a changed copy of the form on, then write the steps and put them together.
 
-## Why this exercise exists
+## Files
 
-Topic: Chain of Responsibility: цепочка обработчиков
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `handler contract`
-- `next handler`
-- `fallback result`
-- Add a note that mentions `pattern` and `chain`.
+- `src/chain.ts` — `createChain`: write it
+- `src/validators.ts` — the steps and `createRegistrationValidator`: write them
+- `src/registration.ts` — `RegistrationForm`, `ValidationResult`, `Validator`, `Next`, `UsersApi`, ready (do not change)
+- `tests/unit/chain.test.ts`, `tests/unit/validators.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
