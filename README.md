@@ -1,26 +1,15 @@
-# Перенести бизнес-правило completion из component в application use-case.
+# Move the course completion rule from a component into an application use case
 
-Starter branch for the EduTec Design Patterns course.
+The exercise panel decides by itself whether a score passes, records the exercise, checks whether the course is finished and issues the certificate. Move the rules into the domain, the scenario into an application use case, and leave the panel with one job: call the use case and show a message.
 
-## Why this exercise exists
+## Files
 
-Topic: Clean Architecture слои без религиозности
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `domain layer`
-- `application use case`
-- `dependency rule`
-- Add a note that mentions `pattern` and `clean`.
+- `src/domain/course-progress.ts` — `isPassed`, `recordCompletion`, `isCourseComplete`
+- `src/application/complete-exercise.ts` — `createCompleteExercise`: the use case
+- `src/ui/exercise-panel.ts` — `createExercisePanel`: the thin panel; `createLegacyExercisePanel` is the old version to take apart
+- `src/application/ports.ts` — ready-made ports and result types, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
