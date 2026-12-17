@@ -1,26 +1,14 @@
-# Создать IconStylePool, который переиспользует одинаковые style descriptors.
+# The Flyweight pattern: an icon style pool that reuses equal descriptions
 
-Answer branch for the EduTec Design Patterns course.
+The course outline shows a status icon next to every exercise, and a long course has hundreds of them. Most icons look the same, but each one gets its own style object. Write a pool that gives out one shared, frozen style for every distinct description, and an outline function that keeps the exercise and its row outside the shared style.
 
-## Why this exercise exists
+## Files
 
-Topic: Flyweight: экономить память на повторяющихся объектах
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `intrinsic state`
-- `extrinsic state`
-- `shared pool`
-- Add a note that mentions `pattern` and `flyweight`.
+- `src/icon-style-pool.ts` — `createIconStylePool`: write it
+- `src/outline-icons.ts` — `outlineIcons`: write it
+- `src/icons.ts` — icon and exercise types, the status icon descriptions, ready (do not change)
+- `tests/unit/icon-style-pool.test.ts`, `tests/unit/outline-icons.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
