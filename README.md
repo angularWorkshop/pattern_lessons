@@ -1,26 +1,14 @@
-# Написать in-memory repository и прогнать use-case tests без HTTP.
+# An in-memory repository for use case tests without HTTP
 
-Starter branch for the EduTec Design Patterns course.
+Mentors take homework submissions from a review queue and approve them or ask for changes. The production code talks to the server through a REST adapter, so its use cases cannot be tested without a network. Write an in-memory repository that keeps the port's contract (copies, versions, sorting), then the two use cases, `claimNext` and `review`, tested against it.
 
-## Why this exercise exists
+## Files
 
-Topic: Test Doubles, contract tests и fake infrastructure
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `test data builder`
-- `fake dependency`
-- `contract scenario`
-- Add a note that mentions `pattern` and `testing`.
+- `src/testing/in-memory-submission-repository.ts` — `createInMemorySubmissionRepository`
+- `src/application/review-queue.ts` — `claimNext`, `review`
+- `src/application/submission-repository.ts`, `src/domain/submission.ts`, `src/adapters/rest-submission-repository.ts` — ready-made port, types and REST adapter, do not change
+- `tests/unit/*.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
