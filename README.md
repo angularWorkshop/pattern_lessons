@@ -1,26 +1,14 @@
-# Создать contract tests для fake и REST adapter.
+# Contract tests for the in-memory and REST repositories
 
-Starter branch for the EduTec Design Patterns course.
+The review queue has two implementations of `SubmissionRepository`: the in-memory fake used in use case tests and the REST adapter used in production. Use case tests are only worth something while both behave the same. Write contract checks in `tests/student/repository.cases.ts`: one set of checks that runs against both repositories. Your checks must pass on both and catch six broken repositories, each with one real bug.
 
-## Why this exercise exists
+## Files
 
-Topic: Test Doubles, contract tests и fake infrastructure
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `target interface`
-- `wrapped dependency`
-- `mapped data shape`
-- Add a note that mentions `pattern` and `adapter`.
+- `tests/student/repository.cases.ts` — your contract checks
+- `tests/contract.ts` — `RepositoryFactory` and the `submission()` helper for test data
+- `src/` — ready-made port, in-memory repository, REST adapter and a fake HTTP API, do not change
+- `tests/unit/repository.check.test.ts` — checks your checks (read it, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
