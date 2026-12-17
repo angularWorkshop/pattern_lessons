@@ -1,26 +1,16 @@
-# Собрать interpreter для фильтра курса: tag = "patterns" AND level != "advanced".
+# The Interpreter pattern: a course filter language like tag = "patterns" AND level != "advanced"
 
-Starter branch for the EduTec Design Patterns course.
+The course catalog gets a filter typed as text: `tag = "patterns" AND level != "advanced"`. The tokenizer and the filter tree types are ready. Write the parser that turns the text into a tree and reports mistakes with their position, and the interpreter that runs the tree against a course.
 
-## Why this exercise exists
+## Files
 
-Topic: Interpreter: маленький язык правил без тяжёлого парсера
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `expression node`
-- `evaluation context`
-- `safe rule result`
-- Add a note that mentions `pattern` and `interpreter`.
+- `src/parse.ts` — `parseFilter`: write it (the grammar is in the comment)
+- `src/evaluate.ts` — `evaluate` and `filterCourses`: write them
+- `src/filter.ts` — `Filter`, `Field`, `Operator`, `FIELD_TYPES`, ready (do not change)
+- `src/tokens.ts` — `tokenize`, ready (do not change)
+- `src/course.ts` — `Course` and `catalog`, ready (do not change)
+- `tests/unit/parse.test.ts`, `tests/unit/evaluate.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
