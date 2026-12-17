@@ -1,26 +1,15 @@
-# Добавить новый тариф через extension point, не изменяя существующие тарифные функции.
+# Add a new plan through an extension point without touching the old ones
 
-Answer branch for the EduTec Design Patterns course.
+Subscription prices come from `quote`, which has one branch per plan. Build an extension point instead: `createPricing(plans)` takes a list of plans and quotes through them, and `defaultPlans` lists the existing Basic and Pro price functions as they are. Then add the new Team plan as its own file and one more entry in the list.
 
-## Why this exercise exists
+## Files
 
-Topic: Single Responsibility и Open/Closed без фанатизма
-
-The goal is to make the pattern useful in a concrete code situation, not just to mention its name.
-
-## What to finish
-
-- Open `src/index.ts`.
-- Complete `completePatternExercise()`.
-- Return `status: 'completed'`.
-- Keep the expected artifacts:
-- `problem context`
-- `pattern role`
-- `tested contract`
-- Add a note that mentions `pattern` and `pattern`.
+- `src/pricing.ts` — `defaultPlans`, `createPricing`, `quote`: write them
+- `src/plans/team.ts` — `teamPrice`: write it
+- `src/plans/basic.ts`, `src/plans/pro.ts` — the existing plans, ready (do not change)
+- `src/types.ts` — types, ready (do not change)
+- `tests/unit/pricing.test.ts` — behavior checks (read them, do not change)
 
 ## Checks
 
-`npm run check` runs TypeScript and Vitest checks.
-
-Expected result for a completed solution: `ASSIGNMENT STATUS: COMPLETED`.
+Everything runs in StackBlitz: TypeScript and the tests rerun every time you save a file. When every check passes, the terminal shows `ASSIGNMENT STATUS: COMPLETED`.
